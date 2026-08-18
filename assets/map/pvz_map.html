@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>
+  html, body, #map { margin: 0; padding: 0; width: 100%; height: 100%; background: #f3e6df; }
+  #err { position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+         font: 14px Inter, -apple-system, sans-serif; color: #7c7969; padding: 24px; text-align: center; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="err">Не удалось загрузить карту</div>
+<script>
+  var map, collection, byCode = {}, selectedCode = '';
+  function post(m) { try { Pvz.postMessage(m); } catch (e) {} }
+  function fail() { document.getElementById('err').style.display = 'flex'; post('__error__'); }
+
+  window.setPoints = function (json, selected) {
+    var pts = [];
+    try { pts = JSON.parse(json); } catch (e) { return; }
+    if (!window.ymaps || !map) return;
+    collection.removeAll(); byCode = {};
+    selectedCode = selected || '';
+    pts.forEach(function (p) {
+      if (p.lat == null || p.lon == null) return;
+      var pm = new ymaps.Placemark([p.lat, p.lon],
+        { balloonContentHeader: 'ПВЗ СДЭК', balloonContentBody: p.address || p.code, hintContent: p.address },
+        { preset: p.code === selectedCode ? 'islands#darkGreenDotIcon' : 'islands#greenDotIcon' });
+      pm.events.add('click', function () { window.selectPoint(p.code); post(p.code); });
+      byCode[p.code] = pm; collection.add(pm);
+    });
+    try {
+      var b = collection.getBounds();
+      if (b) map.setBounds(b, { checkZoomRange: true, zoomMargin: 30 });
+    } catch (e) {}
+    if (selectedCode && byCode[selectedCode]) {
+      try { map.setCenter(byCode[selectedCode].geometry.getCoordinates(), 15); } catch (e) {}
+    }
+  };
+
+  window.selectPoint = function (code) {
+    if (selectedCode && byCode[selectedCode]) byCode[selectedCode].options.set('preset', 'islands#greenDotIcon');
+    selectedCode = code || '';
+    if (selectedCode && byCode[selectedCode]) byCode[selectedCode].options.set('preset', 'islands#darkGreenDotIcon');
+  };
+
+  function init() {
+    try {
+      map = new ymaps.Map('map', { center: [55.75, 37.62], zoom: 10, controls: ['zoomControl', 'geolocationControl'] });
+      collection = new ymaps.GeoObjectCollection();
+      map.geoObjects.add(collection);
+      post('__ready__');
+    } catch (e) { fail(); }
+  }
+
+  (function () {
+    var key = '__API_KEY__';
+    var s = document.createElement('script');
+    s.src = 'https://api-maps.yandex.ru/2.1/?apikey=' + encodeURIComponent(key) + '&lang=ru_RU';
+    s.onload = function () { ymaps.ready(init); };
+    s.onerror = fail;
+    document.head.appendChild(s);
+    setTimeout(function () { if (!map) fail(); }, 15000);
+  })();
+</script>
+</body>
+</html>

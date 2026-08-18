@@ -1,0 +1,92 @@
+name: kryzhovnik_app
+description: "Крыжовник — товары для сада и огорода. Мобильное приложение (iOS/Android)."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # state / navigation
+  flutter_riverpod: ^2.6.1
+  go_router: ^17.5.0
+
+  # network
+  dio: ^5.7.0
+  dio_cookie_manager: ^3.1.1
+  cookie_jar: ^4.0.8
+  flutter_secure_storage: ^11.0.0
+  web_socket_channel: ^3.0.1
+  connectivity_plus: ^7.3.1
+
+  # storage / files
+  path_provider: ^2.1.5
+  shared_preferences: ^2.3.3
+
+  # ui
+  cached_network_image: ^3.4.1
+  flutter_svg: ^2.0.16
+  webview_flutter: ^4.10.0
+  url_launcher: ^6.3.1
+  intl: ^0.20.1
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  mocktail: ^1.0.4
+  flutter_launcher_icons: ^0.14.2
+  flutter_native_splash: ^2.4.4
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/map/
+
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Inter-ExtraBold.ttf
+          weight: 800
+    - family: Rubik
+      fonts:
+        - asset: assets/fonts/Rubik-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Rubik-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Rubik-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Rubik-Bold.ttf
+          weight: 700
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/app_icon.png"
+  adaptive_icon_background: "#ffffff"
+  adaptive_icon_foreground: "assets/images/app_icon_fg.png"
+  remove_alpha_ios: true
+
+flutter_native_splash:
+  color: "#e8e1d2"
+  image: assets/images/splash_logo.png
+  android_12:
+    color: "#e8e1d2"
+    image: assets/images/splash_logo.png
