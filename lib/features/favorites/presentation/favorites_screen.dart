@@ -30,7 +30,7 @@ class FavoritesScreen extends ConsumerWidget {
               child: Center(
                 child: Text(
                   countWithNoun(favs.requireValue.count, 'товар', 'товара', 'товаров'),
-                  style: KText.inter(12.5, color: KColors.navText),
+                  style: KText.inter(12.5, color: KColors.muted),
                 ),
               ),
             ),

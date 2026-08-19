@@ -64,7 +64,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               child: SiteHeader(
                 child: KSearchBar(
                   controller: _search,
-                  hint: 'Семена, удобрения, грунт…',
+                  hint: 'Поиск по 2 000+ товаров — семена, удобрения…',
+                  showButton: false,
                   onSubmitted: _submitSearch,
                 ),
               ),
@@ -74,7 +75,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               sliver: SliverToBoxAdapter(child: HeroCards()),
             ),
             const SliverPadding(
-              padding: EdgeInsets.symmetric(vertical: 20),
+              padding: EdgeInsets.only(top: 24, bottom: 8),
               sliver: SliverToBoxAdapter(child: TrustRow()),
             ),
             SliverPadding(

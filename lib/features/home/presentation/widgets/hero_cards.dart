@@ -15,13 +15,9 @@ class HeroCards extends StatelessWidget {
       children: [
         _MainCard(onTap: () => context.go('/catalog')),
         const SizedBox(height: 12),
-        Row(
-          children: [
-            Expanded(child: _SaleCard(onTap: () => context.go('/catalog?sale=1'))),
-            const SizedBox(width: 12),
-            Expanded(child: _BlogCard(onTap: () => context.push('/blog'))),
-          ],
-        ),
+        _SaleCard(onTap: () => context.go('/catalog?sale=1')),
+        const SizedBox(height: 12),
+        _BlogCard(onTap: () => context.push('/blog')),
       ],
     );
   }
@@ -182,7 +178,7 @@ class _SaleCard extends StatelessWidget {
                                 height: 1.2),
                           ),
                           const SizedBox(height: 6),
-                          Text('Скидки\nи акции',
+                          Text('Скидки и акции',
                               style: KText.serif(19,
                                   weight: FontWeight.w600, color: KColors.clayText, height: 1.05)),
                         ],
@@ -229,15 +225,15 @@ class _BlogCard extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: SizedBox(
-          height: 150,
+          height: 140,
           child: Stack(
             fit: StackFit.expand,
             children: [
               const Positioned(
-                right: -6,
-                bottom: -4,
-                width: 90,
-                height: 90,
+                right: 8,
+                bottom: 0,
+                width: 120,
+                height: 104,
                 child: Image(
                     image: AssetImage('assets/images/hero-basket.webp'),
                     fit: BoxFit.contain,

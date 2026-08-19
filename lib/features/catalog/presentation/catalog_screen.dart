@@ -94,7 +94,8 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
                 topPadding: top,
                 child: KSearchBar(
                   controller: _search,
-                  hint: 'Поиск по каталогу',
+                  hint: 'Поиск по 2 000+ товаров — семена, удобрения…',
+                  showButton: false,
                   onSubmitted: (v) => _setQuery(_query.copyWith(q: v.trim())),
                   onClear: () {
                     _search.clear();
@@ -300,17 +301,17 @@ class _SearchHeader extends SliverPersistentHeaderDelegate {
   final Widget child;
 
   @override
-  double get minExtent => topPadding + 50 + 20;
+  double get minExtent => topPadding + 50 + 18;
   @override
   double get maxExtent => minExtent;
 
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
     return Container(
-      padding: EdgeInsets.fromLTRB(KSpace.page, topPadding + 8, KSpace.page, 12),
+      padding: EdgeInsets.fromLTRB(KSpace.page, topPadding + 8, KSpace.page, 10),
       decoration: const BoxDecoration(
-        color: KColors.forest,
-        borderRadius: BorderRadius.vertical(bottom: Radius.circular(KRadii.rl)),
+        color: KColors.paper,
+        border: Border(bottom: BorderSide(color: KColors.line)),
       ),
       child: child,
     );

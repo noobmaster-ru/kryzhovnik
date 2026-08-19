@@ -48,7 +48,7 @@ void main() {
     await tester.tap(find.textContaining('Универсальный кокосовый субстрат').first);
     await settle(tester);
     expect(find.text('В корзину'), findsWidgets);
-    expect(find.textContaining('арт. 17300'), findsOneWidget);
+    expect(find.textContaining('АРТ. 17300'), findsOneWidget);
     expect(adapter.calls.any((c) => c.path == '/fapi/product/4082/'), isTrue);
 
     // Снимаем дерево и «проматываем» keepAlive-таймеры провайдеров (3–5 мин).

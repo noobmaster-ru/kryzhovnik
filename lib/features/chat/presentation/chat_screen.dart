@@ -52,7 +52,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text('Консультант'),
-            Text(statusText, style: KText.inter(11.5, color: KColors.navText, height: 1.2)),
+            Text(statusText, style: KText.inter(11.5, color: KColors.muted, height: 1.2)),
           ],
         ),
         actions: [
@@ -60,7 +60,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             IconButton(
               tooltip: 'Переподключиться',
               onPressed: () => ref.read(chatProvider.notifier).reconnect(),
-              icon: const KIcon(KIcons.refresh, size: 22, color: Colors.white),
+              icon: const KIcon(KIcons.refresh, size: 22, color: KColors.forest),
             ),
         ],
       ),

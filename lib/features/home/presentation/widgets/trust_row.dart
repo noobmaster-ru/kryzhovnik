@@ -4,7 +4,8 @@ import '../../../../app/theme/tokens.dart';
 import '../../../../app/theme/typography.dart';
 import '../../../../core/widgets/k_icons.dart';
 
-/// Полоса преимуществ сайта (`.trust`): горизонтальная лента.
+/// Полоса преимуществ сайта (`.trust`): на мобильном — сетка 2 колонки,
+/// иконка над жирным заголовком, тонкие линии сверху/снизу и между колонками.
 class TrustRow extends StatelessWidget {
   const TrustRow({super.key});
 
@@ -18,48 +19,68 @@ class TrustRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 92,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: KSpace.page),
-        itemCount: _items.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 10),
-        itemBuilder: (_, i) {
-          final (icon, title, sub) = _items[i];
-          return Container(
-            width: 176,
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            decoration: BoxDecoration(
-              color: KColors.paper,
-              borderRadius: BorderRadius.circular(KRadii.r),
-              border: Border.all(color: KColors.line),
-            ),
-            child: Row(
-              children: [
-                KIcon(icon, size: 26, color: KColors.forest),
-                const SizedBox(width: 8),
+    final rows = <Widget>[];
+    for (var i = 0; i < _items.length; i += 2) {
+      final left = _items[i];
+      final right = i + 1 < _items.length ? _items[i + 1] : null;
+      rows.add(
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: _Item(left)),
+              if (right != null)
                 Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(title,
-                          style: KText.inter(12.5, weight: FontWeight.w700, height: 1.2),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis),
-                      const SizedBox(height: 2),
-                      Text(sub,
-                          style: KText.inter(11, color: KColors.muted, height: 1.25),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis),
-                    ],
+                  child: DecoratedBox(
+                    decoration: const BoxDecoration(
+                      border: Border(left: BorderSide(color: KColors.line)),
+                    ),
+                    child: _Item(right),
                   ),
-                ),
-              ],
-            ),
-          );
-        },
+                )
+              else
+                const Expanded(child: SizedBox.shrink()),
+            ],
+          ),
+        ),
+      );
+    }
+    return Container(
+      decoration: const BoxDecoration(
+        border: Border(
+          top: BorderSide(color: KColors.line),
+          bottom: BorderSide(color: KColors.line),
+        ),
+      ),
+      child: Column(children: rows),
+    );
+  }
+}
+
+class _Item extends StatelessWidget {
+  const _Item(this.item);
+  final (String, String, String) item;
+
+  @override
+  Widget build(BuildContext context) {
+    final (icon, title, sub) = item;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          KIcon(icon, size: 34, color: KColors.forest),
+          const SizedBox(height: 8),
+          Text(
+            title,
+            style: KText.inter(13.5, weight: FontWeight.w700, height: 1.2),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 2),
+          Text(sub,
+              style: KText.inter(11.5, color: KColors.muted, height: 1.25),
+              textAlign: TextAlign.center),
+        ],
       ),
     );
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'tokens.dart';
 import 'typography.dart';
@@ -37,13 +38,17 @@ ThemeData buildAppTheme() {
       displayColor: KColors.ink,
     ),
     appBarTheme: AppBarTheme(
-      backgroundColor: KColors.forest,
-      foregroundColor: Colors.white,
+      // Шапка сайта на мобильном — светлая (paper) с тонкой линией снизу.
+      backgroundColor: KColors.paper,
+      foregroundColor: KColors.ink,
       elevation: 0,
       scrolledUnderElevation: 0,
+      surfaceTintColor: Colors.transparent,
       centerTitle: false,
-      titleTextStyle: KText.serif(19, weight: FontWeight.w600, color: Colors.white),
-      iconTheme: const IconThemeData(color: Colors.white),
+      titleTextStyle: KText.serif(19, weight: FontWeight.w600, color: KColors.ink),
+      iconTheme: const IconThemeData(color: KColors.ink),
+      shape: const Border(bottom: BorderSide(color: KColors.line)),
+      systemOverlayStyle: SystemUiOverlayStyle.dark,
     ),
     cardTheme: CardThemeData(
       color: KColors.paper,

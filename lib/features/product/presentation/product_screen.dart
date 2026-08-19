@@ -130,8 +130,10 @@ class _ProductBody extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '${product.category.isEmpty ? 'Каталог' : product.category}  ·  арт. ${v.article.isEmpty ? v.id : v.article}',
-                style: KText.inter(12, color: KColors.muted, weight: FontWeight.w600),
+                '${product.category.isEmpty ? 'Каталог' : product.category}  ·  арт. ${v.article.isEmpty ? v.id : v.article}'
+                    .toUpperCase(),
+                style: KText.inter(11,
+                    color: KColors.muted, weight: FontWeight.w600, letterSpacing: 0.8),
               ),
               const SizedBox(height: 6),
               Text.rich(

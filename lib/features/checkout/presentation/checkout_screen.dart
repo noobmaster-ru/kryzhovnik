@@ -451,6 +451,10 @@ class _ShipOption extends StatelessWidget {
                       : null,
                 ),
                 const SizedBox(width: 12),
+                Text('CDEK',
+                    style: KText.inter(11,
+                        weight: FontWeight.w800, color: KColors.forest, letterSpacing: 0.5)),
+                const SizedBox(width: 10),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

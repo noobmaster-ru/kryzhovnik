@@ -81,9 +81,9 @@ class _PvzPickerScreenState extends State<_PvzPickerScreen> with SingleTickerPro
         bottom: hasMap
             ? TabBar(
                 controller: _tabs,
-                indicatorColor: Colors.white,
-                labelColor: Colors.white,
-                unselectedLabelColor: KColors.navText,
+                indicatorColor: KColors.forest,
+                labelColor: KColors.forest,
+                unselectedLabelColor: KColors.muted,
                 labelStyle: KText.inter(14, weight: FontWeight.w600),
                 tabs: const [Tab(text: 'Список'), Tab(text: 'Карта')],
               )
