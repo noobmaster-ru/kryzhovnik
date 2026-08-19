@@ -174,7 +174,10 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
                       child: Text(
                         _query.q.isNotEmpty
                             ? 'Результаты по «${_query.q}»'
-                            : (_query.sale ? 'Распродажа' : 'Каталог'),
+                            : _query.categories.length == 1 &&
+                                    catById[_query.categories.first] != null
+                                ? catById[_query.categories.first]!.name
+                                : (_query.sale ? 'Распродажа' : 'Каталог'),
                         style: KText.h2,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,

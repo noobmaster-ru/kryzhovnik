@@ -541,7 +541,8 @@ class _BuyBar extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(formatPrice(variation.price * qty), style: KText.priceBig),
+              Text(formatPrice(variation.price * qty),
+                  style: KText.priceBig.copyWith(fontSize: 22)),
               if (qty > 1) Text('${formatPrice(variation.price)} × $qty', style: KText.unit),
             ],
           ),
@@ -551,7 +552,6 @@ class _BuyBar extends ConsumerWidget {
           Expanded(
             child: KButton(
               label: 'В корзину',
-              icon: const KIcon(KIcons.cart, size: 18, color: Colors.white),
               loading: adding,
               onPressed: () => onAdd(variation),
             ),

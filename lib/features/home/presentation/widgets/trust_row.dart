@@ -28,7 +28,7 @@ class TrustRow extends StatelessWidget {
         itemBuilder: (_, i) {
           final (icon, title, sub) = _items[i];
           return Container(
-            width: 150,
+            width: 176,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             decoration: BoxDecoration(
               color: KColors.paper,
@@ -37,8 +37,8 @@ class TrustRow extends StatelessWidget {
             ),
             child: Row(
               children: [
-                KIcon(icon, size: 30, color: KColors.forest),
-                const SizedBox(width: 10),
+                KIcon(icon, size: 26, color: KColors.forest),
+                const SizedBox(width: 8),
                 Expanded(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,

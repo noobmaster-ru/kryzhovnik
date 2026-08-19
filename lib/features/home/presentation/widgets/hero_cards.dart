@@ -97,9 +97,9 @@ class _MainCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 10),
                       SizedBox(
-                        width: 240,
+                        width: 250,
                         child: Text(
-                          'Проверенные семена, удобрения, средства защиты, инструменты и товары для дачи. Доставка через СДЭК.',
+                          'Проверенные семена, удобрения, средства защиты и товары для дачи. Доставка СДЭК по всей стране.',
                           style: KText.inter(13, color: KColors.heroText, height: 1.4),
                           maxLines: 3,
                           overflow: TextOverflow.ellipsis,
@@ -259,8 +259,8 @@ class _BlogCard extends StatelessWidget {
                                 letterSpacing: 1.1,
                                 height: 1.2)),
                         const SizedBox(height: 6),
-                        SizedBox(
-                          width: 110,
+                        FractionallySizedBox(
+                          widthFactor: 0.78,
                           child: Text('Хороший урожай начинается здесь',
                               style: KText.serif(15, weight: FontWeight.w600, height: 1.1),
                               maxLines: 3),
